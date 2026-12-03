@@ -1,5 +1,10 @@
 # Changelog
-## Latest - v3.17.00 (11/19/26):
+## Latest - v3.18.00 (12/03/26):
+- [GP-API] - Added account management through AccountService: getAccount, listAccounts, editAccount and getFmaAccount.
+- [Synk-fixes] - Fixed XSS and error-leak issues, added rate limiting and removed a hardcoded API key.
+- [Dependencies] - Upgraded qs, express, body-parser and related packages.
+
+## v3.17.00 (11/19/26):
 ### Enhancements:
 - [GP-API] - Added Funds Management credit/debit FMA accounts, retrieve and list funds with date filtering, idempotency support, and comprehensive response metadata
 

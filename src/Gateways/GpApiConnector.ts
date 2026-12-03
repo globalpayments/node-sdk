@@ -31,6 +31,8 @@ import {
   getSdkVersion,
 } from "../../src";
 import { PayFacBuilder } from "src/Builders/PayFacBuilder";
+import { AccountBuilder, AccountResult } from "../Builders/AccountBuilder";
+import { GpApiAccountRequestBuilder } from "../Builders/RequestBuilder/GpApi/GpApiAccountRequestBuilder";
 
 export class GpApiConnector
   extends RestGateway
@@ -294,6 +296,28 @@ export class GpApiConnector
         GpApiMapping.mapReportResponse(response, builder.reportType) as T,
     );
   }
+
+  /**
+   * Process account management operations (Get, List, Edit, GetFma)
+   * @param builder The AccountBuilder with operation details
+   * @returns Promise with Account, Account[], or FmaAccount
+   */
+  public async processAccount(builder: AccountBuilder): Promise<AccountResult> {
+    if (!this.accessToken) {
+      await this.signIn();
+    }
+    const requestBuilder = new GpApiAccountRequestBuilder();
+    const request = requestBuilder.buildRequest(builder, this.gpApiConfig);
+    this.maskedRequestData = requestBuilder.maskedValues;
+    const response: unknown = await this.doTransaction(
+      request.httpVerb,
+      request.endpoint,
+      request.requestBody,
+      request.queryParams as IDictionary<string>,
+    );
+    return GpApiMapping.mapAccountResponse(response, builder.operationType);
+  }
+
   serializeRequest(builder: AuthorizationBuilder): string {
     builder; // avoid lint error
     throw new NotImplementedError();

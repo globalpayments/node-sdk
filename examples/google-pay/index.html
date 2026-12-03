@@ -107,7 +107,7 @@
           response.complete(resp.error ? 'fail' : 'success')
             .then(function() {
               // present response to user
-              document.getElementById('result').innerHTML =
+              document.getElementById('result').textContent =
                   instrumentToJsonString(response) + '\n' +
                   JSON.stringify(resp, null, 2);
             })

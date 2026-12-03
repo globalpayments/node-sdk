@@ -1,3 +1,4 @@
+export * from "./AccountService";
 export * from "./BatchService";
 export * from "./CheckService";
 export * from "./CreditService";

@@ -35,6 +35,10 @@ import {
 } from "../../src/Entities";
 import { PaymentMethod } from "../../src/Entities/GpApi/DTO";
 
+import { Account, AccountList, FmaAccount } from "../Entities/GpApi";
+import { AccountOperationType } from "../Builders/AccountBuilder";
+import { GpApiAccountMapping } from "./GpApiAccountMapping";
+
 export class GpApiMapping {
   static DCC_RESPONSE = "RATE_LOOKUP";
   static BLIK = "blik";
@@ -1065,5 +1069,18 @@ export class GpApiMapping {
     transaction.alternativePaymentResponse.redirectUrl =
       paymentMethod?.redirect_url ?? null;
     transaction.alternativePaymentResponse.providerName = apm?.provider ?? null;
+  }
+
+  /**
+   * Maps GP-API Account response to Account or FmaAccount entity
+   * @param response The API response JSON string
+   * @param builder The AccountBuilder with operation type
+   * @returns Mapped Account, Account[], or FmaAccount
+   */
+  public static mapAccountResponse(
+    response: unknown,
+    operation: AccountOperationType,
+  ): Account | AccountList | FmaAccount {
+    return GpApiAccountMapping.mapResponse(response, operation);
   }
 }

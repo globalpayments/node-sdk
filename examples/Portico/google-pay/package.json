@@ -9,13 +9,14 @@
     "start": "micro"
   },
   "dependencies": {
-    "body-parser": "^1.20.3",
-    "express": "^4.16.4",
+    "body-parser": "^1.20.9",
+    "express": "^4.22.0",
+    "express-rate-limit": "^7.5.0",
     "globalpayments-api": "^3.10.1",
     "micro": "^9.3.4"
   },
   "devDependencies": {
-    "nodemon": "^3.1.9",
+    "nodemon": "^3.1.14",
     "now": "^9.3.3"
   }
 }

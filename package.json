@@ -1,6 +1,6 @@
 {
   "name": "globalpayments-api",
-  "version" : "3.17.0",
+  "version" : "3.18.0",
   "description": "Global Payments SDK for NodeJS for Global Payments eCommerce gateways",
   "author": "Global Payments",
   "license": "GPL-2.0",
@@ -52,6 +52,12 @@
     "typedoc": "0.25.1",
     "typescript": "5.2.2",
     "webpack": "^5.94.0"
+  },
+  "overrides": {
+    "qs": "^6.16.1"
+  },
+  "resolutions": {
+    "qs": "^6.16.1"
   },
   "files": [
     "lib/src/**",

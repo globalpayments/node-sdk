@@ -3,8 +3,13 @@ const express = require("express");
 const app = express();
 const path = require("path");
 const bodyParser = require("body-parser");
+const rateLimit = require("express-rate-limit");
 const transactionRoutes = require("./routes/transaction");
 
+app.disable("x-powered-by");
+
+const limiter = rateLimit({ windowMs: 60 * 1000, max: 100 });
+app.use(limiter);
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(transactionRoutes);

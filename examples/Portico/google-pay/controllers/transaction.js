@@ -62,14 +62,9 @@ exports.processToken = async (req, res) => {
       
   } catch (e) {    
     console.log(e);
-    res.end(
-      JSON.stringify({
-        error: true,
-        exception: {
-          code: e.code,
-          message: e.message,
-        },
-      }),
-    );
+    res.status(500).json({
+      error: true,
+      message: "Unable to process the payment.",
+    });
   }
 };

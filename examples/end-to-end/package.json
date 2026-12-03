@@ -11,7 +11,10 @@
   "dependencies": {
     "globalpayments-api": "^3.3.0",
     "micro": "^9.3.2",
-    "urlencoded-body-parser": "^2.0.1"
+    "urlencoded-body-parser": "^3.0.0"
+  },
+  "resolutions": {
+    "qs": "^6.16.1"
   },
   "devDependencies": {
     "now": "^9.2.7"

@@ -16,6 +16,10 @@ export class BaseGpApiTestConfig {
   public static appId: string = "4gPqnGBkppGYvoE5UX9EWQlotTxGUDbs";
   public static appKey: string = "FQyJA5VuEQfcji2M";
 
+  public static MMA_Solution_APP_ID: string =
+    "PJoqXXSANSbA8292ASpE0ChpAPrmOwqO";
+  public static MMA_Solution_APP_KEY: string = "DwUQD4kIgA9cJEKZ";
+
   public static UPA_MIC_DEVICE_APP_ID: string =
     "83cdNQ0YBmzxzkLpFHpDGn2ir0WKTW0N";
   public static UPA_MIC_DEVICE_APP_KEY: string = "1ASrcQZb0AEqR6ZT";

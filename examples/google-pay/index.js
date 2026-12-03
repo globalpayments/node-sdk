@@ -61,11 +61,13 @@ module.exports = async (req, res) => {
         }));
       } catch (e) {
         console.log(e);
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({
           error: true,
           exception: {
-            code: e.code,
-            message: e.message,
+            code: 'PAYMENT_ERROR',
+            message: 'An error occurred processing your payment. Please try again.',
           },
         }));
       }
